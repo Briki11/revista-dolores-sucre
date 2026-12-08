@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Digital - U.E. Fiscal Dolores Sucre</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Portada institucional -->
+    <header class="portada">
+        <div class="overlay">
+            <img src="media/logo.png.jpeg" alt="Logo Unidad Educativa Fiscal Dolores Sucre" class="logo-portada">
+            <span class="edicion">CREADO EL 5 DE JULIO DE 1950 • DECRETO N.º 1.108</span>
+            <h1>Unidad Educativa Fiscal "Dolores Sucre"</h1>
+            <p>8.º Año de Básica a 3.º de Bachillerato • Av. Martha Bucaram de Roldós, Km. 5 ½, Vía a Daule • Guayaquil</p>
+            <a href="#contenido" class="btn-principal">Explorar Revista ↓</a>
+        </div>
+    </header>
+
+    <!-- Menú interactivo por secciones -->
+    <nav class="menu-revista" id="contenido">
+        <button class="filtro-btn activo" data-categoria="todo">Todo</button>
+        <button class="filtro-btn" data-categoria="identidad">Misión y Visión</button>
+        <button class="filtro-btn" data-categoria="especialidades">Especialidades</button>
+        <button class="filtro-btn" data-categoria="himno">Himno</button>
+        <button class="filtro-btn" data-categoria="multimedia">Fotos y Video</button>
+    </nav>
+
+    <main class="contenedor-revista">
+
+        <!-- Tarjeta 1: Misión y Visión -->
+        <article class="tarjeta tarjeta-ancha" data-categoria="identidad">
+            <div class="tarjeta-cuerpo">
+                <span class="etiqueta">Identidad Institucional • Decreto N.º 1.108</span>
+                <h2>Misión y Visión</h2>
+                <div class="dos-columnas">
+                    <div class="bloque-mision-vision">
+                        <h3>Misión</h3>
+                        <p>Formar bachilleres, en un contexto de equidad y respeto a sus derechos individuales y colectivos; al medio ambiente sustentable, como parte de la cultura del buen vivir, garantizar su desarrollo holístico, la práctica de las competencias de su especialidad, con capacidad para responder a los desafíos del sistema productivo público y privado; emprender en proyectos económicos y sociales, que mejoren la calidad de vida de la población y contribuyan con el desarrollo del país.</p>
+                    </div>
+                    <div class="bloque-mision-vision">
+                        <h3>Visión</h3>
+                        <p>Ser la institución educativa, líder en los procesos de innovación pedagógica y práctica de los principios del buen vivir, referente en los sistemas del control de calidad para la excelencia académica, comprometida con el desarrollo tecnológico y las demandas de la sociedad del conocimiento.</p>
+                    </div>
+                </div>
+                <p class="dato-contacto"><strong>Contacto:</strong> c_dsucre@yahoo.es</p>
+                <div class="acciones">
+                    <button class="btn-leer" onclick="abrirModal('datos')">Ver ficha institucional</button>
+                    <button class="btn-like" onclick="darLike(this)">❤️ <span>25</span></button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tarjeta 2: Especialidades interactivas -->
+        <article class="tarjeta tarjeta-ancha" data-categoria="especialidades">
+            <div class="tarjeta-cuerpo">
+                <span class="etiqueta">Oferta Académica • 8.º Básica a 3.º Bachillerato</span>
+                <h2>Nuestras Especialidades</h2>
+                <p class="autores-himno">Cursos desde <strong>8.º año de Educación General Básica hasta 3.º de Bachillerato</strong>. Selecciona una especialidad para conocer su enfoque:</p>
+
+                <div class="selector-estrofas">
+                    <button class="estrofa-btn especialidad-btn activo" onclick="mostrarEspecialidad('informatica', this)">Informática</button>
+                    <button class="estrofa-btn especialidad-btn" onclick="mostrarEspecialidad('contabilidad', this)">Contabilidad</button>
+                    <button class="estrofa-btn especialidad-btn" onclick="mostrarEspecialidad('ciencias', this)">Ciencias</button>
+                </div>
+
+                <div id="visor-especialidad" class="visor-himno"></div>
+
+                <div class="acciones">
+                    <button class="btn-leer" onclick="abrirModal('especialidadesInfo')">Orientación vocacional</button>
+                    <button class="btn-like" onclick="darLike(this)">❤️ <span>21</span></button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tarjeta 3: Himno interactivo -->
+        <article class="tarjeta tarjeta-ancha" data-categoria="himno">
+            <div class="tarjeta-cuerpo">
+                <span class="etiqueta">Símbolo Institucional</span>
+                <h2>Himno del Colegio</h2>
+                <p class="autores-himno"><strong>Letra:</strong> Poeta guayaquileño Enrique Segovia &nbsp;|&nbsp; <strong>Música:</strong> Tadeo Jakubonsky</p>
+
+                <div class="selector-estrofas">
+                    <button class="estrofa-btn himno-btn activo" onclick="mostrarEstrofa('coro', this)">Coro</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('i', this)">I</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('ii', this)">II</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('iii', this)">III</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('iv', this)">IV</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('v', this)">V</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('vi', this)">VI</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('vii', this)">VII</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('viii', this)">VIII</button>
+                    <button class="estrofa-btn himno-btn" onclick="mostrarEstrofa('todo-himno', this)">Ver todo</button>
+                </div>
+
+                <div id="visor-himno" class="visor-himno"></div>
+
+                <div class="acciones">
+                    <button class="btn-leer" onclick="abrirModal('himnoInfo')">Sobre el himno</button>
+                    <button class="btn-like" onclick="darLike(this)">❤️ <span>32</span></button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tarjeta 4: Sección Fotos y Video (Olimpiadas, Juramento y Visita a Expoplaza) -->
+        <article class="tarjeta tarjeta-ancha" data-categoria="multimedia">
+            <div class="tarjeta-cuerpo">
+                <span class="etiqueta">Fotos y Video • Eventos Institucionales 2026</span>
+                <h2>Galería Multimedia y Eventos 2026</h2>
+                <p class="autores-himno">Explora los apartados de <strong>Olimpiadas 2026</strong>, <strong>Juramento de la Bandera 2026</strong> y la <strong>Visita a Expoplaza – Centro de Convenciones de Guayaquil</strong>.</p>
+
+                <div class="rejilla-eventos">
+                    <!-- Apartado 1: Olimpiadas 2026 -->
+                    <section class="apartado-evento">
+                        <div>
+                            <span class="subetiqueta">Apartado • Deportes Bachillerato 2026</span>
+                            <h3>Olimpiadas 2026</h3>
+
+                            <div class="marco-media">
+                                <img id="foto-olimpiadas" src="media/Olimpiadas.png.jpeg" alt="Olimpiadas 2026 Bachillerato Unidad Educativa Fiscal Dolores Sucre" class="media-apartado" onerror="this.src='https://via.placeholder.com/600x350?text=Olimpiadas+2026'">
+                            </div>
+                            <p id="pie-olimpiadas" class="pie-foto">Jornadas deportivas y compañerismo exclusivamente de Bachillerato en las Olimpiadas 2026.</p>
+
+                            <div class="selector-estrofas centrado-botones">
+                                <button class="estrofa-btn olimp-btn activo" onclick="cambiarFotoOlimpiadas(0, this)">Foto 1</button>
+                                <button class="estrofa-btn olimp-btn" onclick="cambiarFotoOlimpiadas(1, this)">Foto 2</button>
+                            </div>
+
+                            <p class="subtitulo-media">Video de las Olimpiadas 2026:</p>
+                            <div class="marco-media">
+                                <video controls preload="metadata" poster="media/Olimpiadas.png.jpeg" class="media-apartado">
+                                    <source src="media/Olimpiadas.mp4" type="video/mp4">
+                                    
+                                </video>
+                            </div>
+                            <p class="nota-video">Si el video no reproduce en el navegador, <a href="media/Olimpiadas.mp4" target="_blank">ábrelo aquí directamente</a>.</p>
+                        </div>
+
+                        <div class="acciones">
+                            <button class="btn-leer" onclick="abrirModal('olimpiadas2026')">Ver crónica</button>
+                            <button class="btn-like" onclick="darLike(this)">❤️ <span>30</span></button>
+                        </div>
+                    </section>
+
+                    <!-- Apartado 2: Juramento de la Bandera 2026 -->
+                    <section class="apartado-evento">
+                        <div>
+                            <span class="subetiqueta">Apartado • Acto Cívico 2026</span>
+                            <h3>Juramento de la Bandera 2026</h3>
+
+                            <div class="marco-media">
+                                <img id="foto-juramento" src="media/Juramento1.png.jpeg" alt="Juramento de la Bandera 2026" class="media-apartado" onerror="this.src='https://via.placeholder.com/600x350?text=Juramento+Bandera+2026'">
+                            </div>
+                            <p id="pie-juramento" class="pie-foto">Ceremonia cívica de compromiso patrio y honor estudiantil 2026 (Foto 1 de 5).</p>
+
+                            <div class="selector-estrofas centrado-botones">
+                                <button class="estrofa-btn juramento-btn activo" onclick="cambiarFotoJuramento(0, this)">Foto 1</button>
+                                <button class="estrofa-btn juramento-btn" onclick="cambiarFotoJuramento(1, this)">Foto 2</button>
+                                <button class="estrofa-btn juramento-btn" onclick="cambiarFotoJuramento(2, this)">Foto 3</button>
+                                <button class="estrofa-btn juramento-btn" onclick="cambiarFotoJuramento(3, this)">Foto 4</button>
+                                <button class="estrofa-btn juramento-btn" onclick="cambiarFotoJuramento(4, this)">Foto 5</button>
+                            </div>
+
+                            <p class="subtitulo-media">Video del Juramento de la Bandera 2026:</p>
+                            <div class="marco-media">
+                                <video controls preload="metadata" poster="media/Juramento1.png.jpeg" class="media-apartado">
+                                    <source src="media/Juramento1.mp4" type="video/mp4">
+                                    
+                                </video>
+                            </div>
+                            <p class="nota-video">Si el video no reproduce en el navegador, <a href="media/Juramento1.mp4" target="_blank">ábrelo aquí directamente</a>.</p>
+                        </div>
+
+                        <div class="acciones">
+                            <button class="btn-leer" onclick="abrirModal('juramento2026')">Ver reseña</button>
+                            <button class="btn-like" onclick="darLike(this)">❤️ <span>35</span></button>
+                        </div>
+                    </section>
+
+                    <!-- Apartado 3: Visita a Expoplaza - Centro de Convenciones de Guayaquil -->
+                    <section class="apartado-evento apartado-ancho">
+                        <div>
+                            <span class="subetiqueta">Apartado • Salida Académica y Cultural 2026</span>
+                            <h3>Visita a Expoplaza – Centro de Convenciones de Guayaquil</h3>
+                            <p class="resena-breve">Estudiantes de nuestra institución participaron en la visita educativa a Expoplaza, en el Centro de Convenciones de Guayaquil, un encuentro al que fueron invitados varios colegios de la ciudad para conocer proyectos, innovación y espacios de aprendizaje.</p>
+
+                            <div class="marco-media marco-expoplaza">
+                                <img id="foto-expoplaza" src="media/Expoplaza.png.jpeg" alt="Visita a Expoplaza Centro de Convenciones de Guayaquil" class="media-apartado media-expoplaza" onerror="this.src='https://via.placeholder.com/800x380?text=Visita+a+Expoplaza+Guayaquil'">
+                            </div>
+                            <p id="pie-expoplaza" class="pie-foto">Recorrido por las instalaciones de Expoplaza en el Centro de Convenciones de Guayaquil (Foto 1 de 7).</p>
+
+                            <div class="selector-estrofas centrado-botones">
+                                <button class="estrofa-btn expoplaza-btn activo" onclick="cambiarFotoExpoplaza(0, this)">Foto 1</button>
+                                <button class="estrofa-btn expoplaza-btn" onclick="cambiarFotoExpoplaza(1, this)">Foto 2</button>
+                                <button class="estrofa-btn expoplaza-btn" onclick="cambiarFotoExpoplaza(2, this)">Foto 3</button>
+                                <button class="estrofa-btn expoplaza-btn" onclick="cambiarFotoExpoplaza(3, this)">Foto 4</button>
+                                <button class="estrofa-btn expoplaza-btn" onclick="cambiarFotoExpoplaza(4, this)">Foto 5</button>
+                                <button class="estrofa-btn expoplaza-btn" onclick="cambiarFotoExpoplaza(5, this)">Foto 6</button>
+                                <button class="estrofa-btn expoplaza-btn" onclick="cambiarFotoExpoplaza(6, this)">Foto 7</button>
+                            </div>
+                        </div>
+
+                        <div class="acciones">
+                            <button class="btn-leer" onclick="abrirModal('expoplaza2026')">Ver reseña completa</button>
+                            <button class="btn-like" onclick="darLike(this)">❤️ <span>28</span></button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Ventana emergente (Modal) -->
+    <div id="modal-articulo" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <h2 id="modal-titulo">Título</h2>
+            <p id="modal-texto">Texto</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Revista Digital - Unidad Educativa Fiscal "Dolores Sucre" • Guayaquil</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
